@@ -21,6 +21,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     strategy:
+      # One platform failing must not cancel (SIGTERM, exit 143) the other
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
@@ -59,8 +61,11 @@ jobs:
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
           -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
 
+      # A bare --parallel means unlimited `make -j` with Makefiles, which runs the
+      # runner out of memory on assimp, hence the job count.
       - name: Build
-        run: cmake --build build --config Release --parallel
+        shell: bash
+        run: cmake --build build --config Release --parallel "$(nproc 2>/dev/null || echo 2)"
 
       # SALD-Breakout-v1.2.0-linux.zip, with a SALD-Breakout-v1.2.0-linux/ folder
       # inside. Zipped here, not by upload-artifact, which would drop the Linux
