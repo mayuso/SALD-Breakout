@@ -4,6 +4,6 @@
 class BreakoutApp : public Sald::Application
 {
 public:
-    BreakoutApp();
+    explicit BreakoutApp(const Sald::ApplicationOptions &options = {});
     ~BreakoutApp();
 };

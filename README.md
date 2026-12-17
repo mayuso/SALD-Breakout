@@ -29,11 +29,11 @@ cmake --build . --parallel
 ./sald-breakout
 ```
 
-The build copies `Shaders/`, `Textures/` and `Levels/` next to the executable, which loads them from its working directory. With a multi-config generator (Visual Studio) the executable is in `Debug/` instead, so run it from `build/Debug`.
+The build copies `Textures/` and `Levels/` next to the executable (shaders are built into the SALD library), which loads them from its own folder, whatever the working directory. With a multi-config generator (Visual Studio) the executable is in `Debug/`. `--assets <dir>` loads them from another folder, e.g. `--assets ../src`.
 
 ### Release Build
 
-To create a standalone `release` folder containing the optimized executable and all necessary assets (Textures, Shaders, Levels):
+To create a standalone `release` folder containing the optimized executable and all necessary assets (Textures, Levels):
 
 ```bash
 mkdir build

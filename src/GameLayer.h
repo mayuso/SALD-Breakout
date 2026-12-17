@@ -4,6 +4,7 @@
 #include "GameLevel.h"
 #include "BallObject.h"
 
+#include <memory>
 #include <tuple>
 #include <vector>
 
@@ -38,9 +39,9 @@ public:
     unsigned int m_CurrentLevel;
 
     void ProcessInput(float dt);
-    void Render();
 
     void OnUpdate(Sald::Timestep timestep) override;
+    void OnRender() override;
 
     void ResetLevel();
     void ResetPlayer();
@@ -50,7 +51,10 @@ public:
     Collision CheckCollisionCircle(BallObject &one, GameObject &two);
     Direction VectorDirection(glm::vec2 target);
 
-    Sald::SpriteRenderer *m_SpriteRenderer;
+    // The playfield in pixels of the 1280 x 720 layout, y down; stretched over the framebuffer
+    Sald::OrthographicCamera m_Camera;
+    // Owned here; the bricks, player and ball keep raw pointers to them
+    Sald::AssetHandle<Sald::Texture> m_Background, m_Face, m_Block, m_BlockSolid, m_Paddle;
     GameObject *m_Player;
     BallObject *m_Ball;
 };

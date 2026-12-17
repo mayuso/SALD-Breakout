@@ -4,7 +4,8 @@
 const unsigned int SCREEN_WIDTH = 1280;
 const unsigned int SCREEN_HEIGHT = 720;
 
-BreakoutApp::BreakoutApp() : Sald::Application(SCREEN_WIDTH, SCREEN_HEIGHT, Sald::Application::Dimensions::Two)
+BreakoutApp::BreakoutApp(const Sald::ApplicationOptions &options)
+    : Sald::Application(SCREEN_WIDTH, SCREEN_HEIGHT, options)
 {
     PushLayer(new GameLayer(SCREEN_WIDTH, SCREEN_HEIGHT));
 }
