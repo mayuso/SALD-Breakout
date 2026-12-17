@@ -10,10 +10,13 @@ GameLevel::~GameLevel()
 {
 }
 
-void GameLevel::Load(const char *file, unsigned int levelWidth, unsigned int levelHeight)
+void GameLevel::Load(const std::filesystem::path &file, unsigned int levelWidth, unsigned int levelHeight,
+                     const Sald::Texture *block, const Sald::Texture *blockSolid)
 {
     // clear old data
     m_Bricks.clear();
+    m_Block = block;
+    m_BlockSolid = blockSolid;
     // load from file
     unsigned int tileCode;
     std::string line;
@@ -21,7 +24,7 @@ void GameLevel::Load(const char *file, unsigned int levelWidth, unsigned int lev
     std::vector<std::vector<unsigned int>> tileData;
     if (!fstream)
     {
-        SALD_ERROR("Failed to load level: {0}", file);
+        SALD_ERROR("Failed to load level: {0}", file.string());
         return;
     }
     while (std::getline(fstream, line)) // read each line from level file
@@ -37,11 +40,11 @@ void GameLevel::Load(const char *file, unsigned int levelWidth, unsigned int lev
         Initialize(tileData, levelWidth, levelHeight);
 }
 
-void GameLevel::Draw(Sald::SpriteRenderer *renderer)
+void GameLevel::Draw()
 {
     for (GameObject &tile : m_Bricks)
         if (!tile.Destroyed)
-            tile.Draw(renderer);
+            tile.Draw();
 }
 
 bool GameLevel::IsCompleted()
@@ -74,7 +77,7 @@ void GameLevel::Initialize(const std::vector<std::vector<unsigned int>> &tileDat
             {
                 glm::vec2 pos(unit_width * x, unit_height * y);
                 glm::vec2 size(unit_width, unit_height);
-                GameObject obj(pos, size, Sald::TextureManager::GetTexture("block_solid"), glm::vec3(0.8f, 0.8f, 0.7f));
+                GameObject obj(pos, size, m_BlockSolid, glm::vec3(0.8f, 0.8f, 0.7f));
                 obj.IsSolid = true;
                 m_Bricks.push_back(obj);
             }
@@ -92,7 +95,7 @@ void GameLevel::Initialize(const std::vector<std::vector<unsigned int>> &tileDat
 
                 glm::vec2 pos(unit_width * x, unit_height * y);
                 glm::vec2 size(unit_width, unit_height);
-                m_Bricks.push_back(GameObject(pos, size, Sald::TextureManager::GetTexture("block"), color));
+                m_Bricks.push_back(GameObject(pos, size, m_Block, color));
             }
         }
     }
