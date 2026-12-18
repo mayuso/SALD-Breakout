@@ -4,8 +4,8 @@
 BallObject::BallObject()
     : GameObject(), Radius(12.5f), Stuck(true) { }
 
-BallObject::BallObject(glm::vec2 pos, float radius, glm::vec2 velocity, const Sald::Texture* sprite)
-    : GameObject(pos, glm::vec2(radius * 2.0f, radius * 2.0f), sprite, glm::vec3(1.0f), velocity), Radius(radius), Stuck(true) { }
+BallObject::BallObject(glm::vec2 pos, float radius, glm::vec2 velocity, const Sald::AssetHandle<Sald::Texture> &texture)
+    : GameObject(pos, glm::vec2(radius * 2.0f, radius * 2.0f), texture, glm::vec3(1.0f), velocity), Radius(radius), Stuck(true) { }
 
 glm::vec2 BallObject::Move(Sald::Timestep timestep, unsigned int window_width)
 {

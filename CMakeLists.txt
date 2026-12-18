@@ -13,7 +13,6 @@ target_sources(${PROJECT_NAME}
     PRIVATE
     src/main.cpp
     src/BallObject.cpp
-    src/BreakoutApp.cpp
     src/GameLayer.cpp
     src/GameLevel.cpp
     src/GameObject.cpp
@@ -22,6 +21,8 @@ target_sources(${PROJECT_NAME}
 # Engine sources: the vendor/sald submodule unless SALD_SOURCE_DIR points elsewhere
 # (build_all passes the workspace's ../SALD checkout)
 set(SALD_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/vendor/sald" CACHE PATH "SALD engine source directory")
+# A 2D game: without SALD's 3D library, and so without building assimp
+set(SALD_BUILD_3D OFF)
 add_subdirectory(${SALD_SOURCE_DIR} ${CMAKE_BINARY_DIR}/sald)
 
 target_include_directories(${PROJECT_NAME} PRIVATE

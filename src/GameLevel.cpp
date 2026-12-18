@@ -11,7 +11,7 @@ GameLevel::~GameLevel()
 }
 
 void GameLevel::Load(const std::filesystem::path &file, unsigned int levelWidth, unsigned int levelHeight,
-                     const Sald::Texture *block, const Sald::Texture *blockSolid)
+                     const Sald::AssetHandle<Sald::Texture> &block, const Sald::AssetHandle<Sald::Texture> &blockSolid)
 {
     // clear old data
     m_Bricks.clear();

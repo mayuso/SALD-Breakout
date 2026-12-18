@@ -1,17 +1,6 @@
-#include "BreakoutApp.h"
-
-#include <cstdio>
+#include "GameLayer.h"
 
 int main(int argc, char **argv)
 {
-    // Engine options: --screenshot <path>, --frames N, --fixed-dt
-    Sald::ApplicationOptions options = Sald::ApplicationOptions::FromCommandLine(argc, argv);
-    if (!options.Error.empty())
-    {
-        std::fprintf(stderr, "sald-breakout: %s\n", options.Error.c_str());
-        return 2;
-    }
-
-    BreakoutApp breakoutApp(options);
-    return breakoutApp.Run();
+    return Sald::Run<GameLayer>({.Title = "SALD Breakout", .Width = 1280, .Height = 720}, argc, argv);
 }

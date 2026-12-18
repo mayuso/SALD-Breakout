@@ -14,33 +14,30 @@ const glm::vec2 INITIAL_BALL_VELOCITY(100.0f, -350.0f);
 // Radius of the ball object
 const float BALL_RADIUS = 12.5f;
 
-GameLayer::GameLayer(unsigned int width, unsigned int height)
-    : Layer(" GameLayer "), m_Width(width), m_Height(height),
-      m_Camera(0.0f, static_cast<float>(width), static_cast<float>(height), 0.0f)
+GameLayer::GameLayer()
+    : m_Width(static_cast<unsigned int>(GetViewSize().x)), m_Height(static_cast<unsigned int>(GetViewSize().y))
 {
     // load textures (paths are under the asset root, the executable's folder)
-    Sald::AssetManager &assets = Sald::Application::GetInstance().GetAssets();
-    m_Background = assets.Load<Sald::Texture>("Textures/background.jpg");
-    m_Face = assets.Load<Sald::Texture>("Textures/awesomeface.png");
-    m_Block = assets.Load<Sald::Texture>("Textures/block.png");
-    m_BlockSolid = assets.Load<Sald::Texture>("Textures/block_solid.png");
-    m_Paddle = assets.Load<Sald::Texture>("Textures/paddle.png");
+    m_Background = LoadTexture("Textures/background.jpg");
+    auto face = LoadTexture("Textures/awesomeface.png");
+    auto block = LoadTexture("Textures/block.png");
+    auto blockSolid = LoadTexture("Textures/block_solid.png");
+    auto paddle = LoadTexture("Textures/paddle.png");
 
     // load levels
     for (const char *file : {"Levels/one.lvl", "Levels/two.lvl", "Levels/three.lvl", "Levels/four.lvl"})
     {
         m_Levels.emplace_back();
-        m_Levels.back().Load(assets.Resolve(file), m_Width, m_Height / 2, m_Block.Get(), m_BlockSolid.Get());
+        m_Levels.back().Load(ResolvePath(file), m_Width, m_Height / 2, block, blockSolid);
     }
     m_CurrentLevel = 0;
     // configure game objects
     glm::vec2 playerPos = glm::vec2(m_Width / 2.0f - PLAYER_SIZE.x / 2.0f, m_Height - PLAYER_SIZE.y);
-    m_Player = new GameObject(playerPos, PLAYER_SIZE, m_Paddle.Get());
+    m_Player = new GameObject(playerPos, PLAYER_SIZE, paddle);
 
     glm::vec2 ballPos = playerPos + glm::vec2(PLAYER_SIZE.x / 2.0f - BALL_RADIUS,
                                               -BALL_RADIUS * 2.0f);
-    m_Ball = new BallObject(ballPos, BALL_RADIUS, INITIAL_BALL_VELOCITY,
-                            m_Face.Get());
+    m_Ball = new BallObject(ballPos, BALL_RADIUS, INITIAL_BALL_VELOCITY, face);
 
     m_State = GAME_ACTIVE;
 }
@@ -90,22 +87,19 @@ void GameLayer::ProcessInput(float dt)
         m_Ball->Stuck = false;
 }
 
-void GameLayer::OnRender()
+void GameLayer::OnDraw()
 {
     if (m_State != GAME_ACTIVE)
         return;
 
-    Sald::Renderer2D::BeginScene(m_Camera);
     // draw background
-    Sald::Renderer2D::DrawQuad(glm::vec2(0.0f, 0.0f), glm::vec2(m_Width, m_Height), 0.0f,
-                               m_Background.Get());
+    Sald::Draw::Sprite(m_Background, glm::vec2(0.0f, 0.0f), GetViewSize());
     // draw level
     m_Levels[m_CurrentLevel].Draw();
     // draw player
     m_Player->Draw();
 
     m_Ball->Draw();
-    Sald::Renderer2D::EndScene();
 }
 
 

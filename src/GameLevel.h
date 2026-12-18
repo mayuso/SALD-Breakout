@@ -12,9 +12,9 @@ public:
     // level state
     std::vector<GameObject> m_Bricks;
 
-    // loads level from file; the brick textures must outlive the level
+    // loads level from file
     void Load(const std::filesystem::path &file, unsigned int levelWidth, unsigned int levelHeight,
-              const Sald::Texture *block, const Sald::Texture *blockSolid);
+              const Sald::AssetHandle<Sald::Texture> &block, const Sald::AssetHandle<Sald::Texture> &blockSolid);
     // render level
     void Draw();
     // check if the level is completed (all non-solid tiles are destroyed)
@@ -26,6 +26,5 @@ private:
     void Initialize(const std::vector<std::vector<unsigned int>> &tileData,
               unsigned int levelWidth, unsigned int levelHeight);
 
-    const Sald::Texture *m_Block = nullptr;
-    const Sald::Texture *m_BlockSolid = nullptr;
+    Sald::AssetHandle<Sald::Texture> m_Block, m_BlockSolid;
 };

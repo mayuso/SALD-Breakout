@@ -61,8 +61,8 @@ jobs:
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
           -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
 
-      # A bare --parallel means unlimited `make -j` with Makefiles, which runs the
-      # runner out of memory on assimp, hence the job count.
+      # A bare --parallel means unlimited `make -j` with Makefiles, which can run
+      # the runner out of memory, hence the job count.
       - name: Build
         shell: bash
         run: cmake --build build --config Release --parallel "$(nproc 2>/dev/null || echo 2)"

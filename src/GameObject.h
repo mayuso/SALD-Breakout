@@ -2,12 +2,12 @@
 #pragma once
 #include "sald.h"
 
-// A Breakout object, drawn with Renderer2D directly (no Sald::Scene)
+// A Breakout object
 class GameObject
 {
 public:
     GameObject();
-    GameObject(glm::vec2 pos, glm::vec2 size, const Sald::Texture* sprite, glm::vec3 color = glm::vec3(1.0f), glm::vec2 velocity = glm::vec2(0.0f, 0.0f));
+    GameObject(glm::vec2 pos, glm::vec2 size, const Sald::AssetHandle<Sald::Texture> &texture, glm::vec3 color = glm::vec3(1.0f), glm::vec2 velocity = glm::vec2(0.0f, 0.0f));
     virtual ~GameObject();
     // object state
     glm::vec2 Position, Size, Velocity;
@@ -15,9 +15,9 @@ public:
     float Rotation;
     bool IsSolid;
     bool Destroyed;
-    // render state; the texture is owned by GameLayer
-    const Sald::Texture* m_Texture;
+    // render state
+    Sald::AssetHandle<Sald::Texture> m_Texture;
 
-    // draw sprite (inside a Renderer2D scene)
+    // draw sprite (inside OnDraw)
     virtual void Draw();
 };
